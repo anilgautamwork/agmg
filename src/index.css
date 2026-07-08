@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(250, 204, 21, 0.1), transparent 24%),
+      linear-gradient(180deg, rgba(2, 6, 23, 0.92), rgba(15, 23, 42, 1));
+  }
+
+  * {
+    @apply border-slate-800;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.28);
+    color: #e2e8f0;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.06] shadow-glow backdrop-blur-xl;
+  }
+
+  .soft-input {
+    @apply w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/15;
+  }
+
+  .soft-select {
+    @apply w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/15;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-teal-400 px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-teal-500/10 transition hover:scale-[1.01] hover:bg-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-300/40;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300;
+  }
+
+  .stat-card {
+    @apply glass-panel rounded-3xl p-5;
+  }
+
+  .heading-accent {
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.18em;
+  }
+}
